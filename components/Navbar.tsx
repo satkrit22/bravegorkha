@@ -3,15 +3,13 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { navLinks, site } from "@/lib/site";
-import { useEnquiry } from "./EnquiryProvider";
+import { messages, navLinks, site, whatsappLink } from "@/lib/site";
 import { Logo } from "./Logo";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("#home");
-  const { openEnquiry } = useEnquiry();
   const reduce = useReducedMotion();
 
   useEffect(() => {
@@ -64,12 +62,12 @@ export function Navbar() {
                 href={l.href}
                 aria-current={active === l.href ? "true" : undefined}
                 className={`relative rounded-full px-3 py-2 text-[13.5px] font-semibold transition ${
-                  active === l.href ? "text-navy" : "text-ink/65 hover:text-navy"
+                  active === l.href ? "text-bark" : "text-ink/65 hover:text-bark"
                 }`}
               >
                 {l.label}
                 {active === l.href && (
-                  <span aria-hidden className="absolute inset-x-3 -bottom-0.5 h-[2px] rounded bg-gold" />
+                  <span aria-hidden className="absolute inset-x-3 -bottom-0.5 h-[2px] rounded bg-leaf" />
                 )}
               </a>
             </li>
@@ -77,11 +75,16 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-3">
-          <button onClick={() => openEnquiry()} className="btn btn-gold hidden !py-2.5 sm:inline-flex">
+          <a
+            href={whatsappLink(messages.general)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-leaf hidden !py-2.5 sm:inline-flex"
+          >
             Enquire Now
-          </button>
+          </a>
           <button
-            className="rounded-full p-2.5 text-navy transition hover:bg-mist xl:hidden"
+            className="rounded-full p-2.5 text-bark transition hover:bg-sand xl:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -96,7 +99,7 @@ export function Navbar() {
         {open && (
           <motion.div
             id="mobile-menu"
-            className="fixed inset-0 z-40 overflow-y-auto bg-navy pt-[7.5rem] xl:hidden"
+            className="fixed inset-0 z-40 overflow-y-auto bg-bark pt-[7.5rem] xl:hidden"
             initial={reduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -116,7 +119,7 @@ export function Navbar() {
                     href={l.href}
                     onClick={() => setOpen(false)}
                     className={`flex items-center justify-between py-4 text-xl font-bold ${
-                      active === l.href ? "text-gold" : "text-white"
+                      active === l.href ? "text-leaf-300" : "text-white"
                     }`}
                   >
                     {l.label}
@@ -124,21 +127,21 @@ export function Navbar() {
                 </motion.li>
               ))}
               <li className="pt-8">
-                <button
-                  onClick={() => {
-                    setOpen(false);
-                    openEnquiry();
-                  }}
-                  className="btn btn-gold w-full !py-4 text-base"
+                <a
+                  href={whatsappLink(messages.general)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="btn btn-leaf w-full !py-4 text-base"
                 >
                   Enquire Now
-                </button>
+                </a>
               </li>
               <li className="pt-6 text-sm text-white/70">
-                <a href={`tel:${site.mobiles[0].tel}`} className="block py-1 hover:text-gold">
+                <a href={`tel:${site.mobiles[0].tel}`} className="block py-1 hover:text-leaf-300">
                   {site.mobiles[0].display}
                 </a>
-                <a href={`mailto:${site.email}`} className="block py-1 hover:text-gold">
+                <a href={`mailto:${site.email}`} className="block py-1 hover:text-leaf-300">
                   {site.email}
                 </a>
               </li>

@@ -13,7 +13,7 @@ export function SectionHeading({
 }) {
   return (
     <div className={`max-w-2xl ${className}`}>
-      <span aria-hidden className="mb-5 block h-[3px] w-12 bg-gold" />
+      <span aria-hidden className={`mb-5 block h-[3px] w-12 ${light ? "bg-leaf-300" : "bg-leaf"}`} />
       <h2 className={`text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-[2.6rem] ${light ? "!text-white" : ""}`}>
         {title}
       </h2>

@@ -19,7 +19,7 @@ export const site = {
   ],
   whatsapp: "9779818290427",
   mapQuery: "Samakhusi, Kathmandu, Nepal",
-  // Add official profile URLs here. The footer only renders links that are filled in.
+  // Add official profile URLs here. The footer only shows links that are filled in.
   social: { facebook: "", instagram: "", linkedin: "", tiktok: "" } as Record<string, string>,
 } as const;
 
@@ -35,3 +35,14 @@ export const navLinks = [
 
 export const whatsappLink = (text?: string) =>
   `https://wa.me/${site.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+
+export const mailLink = (subject: string, body = "") =>
+  `mailto:${site.email}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
+
+export const messages = {
+  general: "Hello Brave Gorkha, I would like to enquire about opportunities in Cyprus.",
+  apply: "Hello Brave Gorkha, I would like to apply for a job in Cyprus.",
+  job: (title: string) => `Hello Brave Gorkha, I would like to enquire about the ${title} job in Cyprus.`,
+  employer:
+    "Hello Brave Gorkha, I am an employer in Cyprus and would like to request manpower.\n\nCompany:\nContact person:\nJob category:\nNumber of workers:\nRequirements:",
+};

@@ -1,10 +1,10 @@
 import { MessageCircle } from "lucide-react";
-import { whatsappLink } from "@/lib/site";
+import { messages, whatsappLink } from "@/lib/site";
 
 export function FloatingWhatsApp() {
   return (
     <a
-      href={whatsappLink("Hello Brave Gorkha, I would like to enquire about opportunities in Cyprus.")}
+      href={whatsappLink(messages.general)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Brave Gorkha on WhatsApp"

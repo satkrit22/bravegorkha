@@ -7,6 +7,8 @@ export function StructuredData() {
     "@type": "EmploymentAgency",
     name: site.name,
     url: site.url,
+    logo: `${site.url}/images/logo.jpeg`,
+    image: `${site.url}/images/logo.jpeg`,
     email: site.email,
     telephone: site.landline.tel,
     description: site.description,

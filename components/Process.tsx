@@ -18,7 +18,7 @@ const steps = [
 
 export function Process() {
   return (
-    <section id="process" className="section-y relative overflow-hidden bg-navy text-white">
+    <section id="process" className="section-y relative overflow-hidden bg-bark text-white">
       <div className="dots absolute inset-0 opacity-30" aria-hidden />
       <div className="container-x relative">
         <Reveal>
@@ -26,11 +26,11 @@ export function Process() {
         </Reveal>
 
         <ol className="relative mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-6 lg:gap-6">
-          <div aria-hidden className="absolute left-0 right-0 top-[1.65rem] hidden h-px bg-gradient-to-r from-gold/0 via-gold/60 to-gold/0 lg:block" />
+          <div aria-hidden className="absolute left-0 right-0 top-[1.65rem] hidden h-px bg-gradient-to-r from-leaf-300/0 via-leaf-300/60 to-leaf-300/0 lg:block" />
           {steps.map((s, i) => (
             <li key={s.title} className="relative">
               <Reveal delay={i * 0.07}>
-                <span className="relative z-10 flex h-[3.3rem] w-[3.3rem] items-center justify-center rounded-full border border-gold bg-navy text-lg font-extrabold text-gold">
+                <span className="relative z-10 flex h-[3.3rem] w-[3.3rem] items-center justify-center rounded-full border border-leaf-300 bg-bark text-lg font-extrabold text-leaf-300">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-5 text-[1.05rem] font-extrabold leading-snug !text-white">{s.title}</h3>
@@ -41,7 +41,7 @@ export function Process() {
         </ol>
 
         <Reveal delay={0.1}>
-          <p className="mt-14 max-w-3xl border-l-2 border-gold pl-5 text-sm leading-relaxed text-white/70">
+          <p className="mt-14 max-w-3xl border-l-2 border-leaf-300 pl-5 text-sm leading-relaxed text-white/70">
             These steps describe our general process. Employment, visa approval and departure are not guaranteed.
             Outcomes depend on employer selection and on completing all legal requirements.
           </p>

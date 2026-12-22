@@ -1,75 +1,131 @@
-// Edit this file to change the job categories shown on the site.
-// Availability is enquiry-based: no vacancies, salaries or employers are listed.
+// Edit this file to change the jobs shown on the site.
+// Availability is confirmed on enquiry: no vacancies, salaries or employer names are listed.
 
-export type JobCategory = {
+export type Job = {
   slug: string;
   title: string;
+  sector: "Kitchen" | "Hospitality service" | "Housekeeping and cleaning" | "Agriculture" | "Domestic";
   description: string;
-  icon: "sushi" | "chef" | "waiter" | "housekeeping" | "cleaner" | "agri" | "reception" | "domestic";
+  duties: string[];
+  image: string;
   alt: string;
 };
 
-export const jobs: JobCategory[] = [
+export const jobs: Job[] = [
   {
     slug: "sushi-cook",
     title: "Sushi Cook",
+    sector: "Kitchen",
     description: "Opportunities for candidates experienced in sushi preparation and Japanese cuisine.",
-    icon: "sushi",
-    alt: "Chef preparing sushi in a restaurant kitchen",
+    duties: [
+      "Prepare sushi, sashimi and rolls to order",
+      "Handle, slice and store fish and ingredients safely",
+      "Prepare sushi rice, sauces and garnishes",
+      "Keep the station clean and follow food-hygiene rules",
+    ],
+    image: "/images/jobs/sushi-cook.webp",
+    alt: "Chef's hands arranging sushi on a plate",
   },
   {
     slug: "continental-cook",
     title: "Continental Cook",
+    sector: "Kitchen",
     description:
       "Opportunities for experienced cooks specializing in continental cuisine and professional kitchen operations.",
-    icon: "chef",
-    alt: "Cook working in a professional kitchen",
+    duties: [
+      "Prepare and cook continental dishes to the menu",
+      "Work a kitchen station such as grill, sauté or cold section",
+      "Follow recipes, portion control and food-safety standards",
+      "Keep the kitchen and equipment clean",
+    ],
+    image: "/images/jobs/continental-cook.webp",
+    alt: "Cook preparing food in a professional kitchen",
   },
   {
     slug: "waiter-waitress",
     title: "Waiter / Waitress",
+    sector: "Hospitality service",
     description: "Restaurant and hospitality service opportunities for candidates with customer service skills.",
-    icon: "waiter",
+    duties: [
+      "Welcome guests, take orders and serve food and drinks",
+      "Set up and clear tables",
+      "Handle bills and payments",
+      "Answer guests' questions about the menu politely",
+    ],
+    image: "/images/jobs/waiter-waitress.webp",
     alt: "Waiter serving guests at a restaurant",
   },
   {
     slug: "housekeeping-staff",
     title: "Housekeeping Staff",
+    sector: "Housekeeping and cleaning",
     description: "Hotel and accommodation housekeeping opportunities, including room cleaning and maintenance.",
-    icon: "housekeeping",
-    alt: "Housekeeper preparing a hotel room",
+    duties: [
+      "Clean and make up guest rooms and bathrooms",
+      "Change linen and restock toiletries",
+      "Clean corridors and public areas",
+      "Report maintenance issues and lost property",
+    ],
+    image: "/images/jobs/housekeeping-staff.webp",
+    alt: "Housekeeper making a hotel bed",
   },
   {
     slug: "cleaner",
     title: "Cleaner",
+    sector: "Housekeeping and cleaning",
     description: "Cleaning and sanitation opportunities in different workplace environments.",
-    icon: "cleaner",
-    alt: "Cleaner at work in a commercial building",
+    duties: [
+      "Clean offices, shops, restaurants and public areas",
+      "Sweep, mop, vacuum and sanitise surfaces",
+      "Handle waste and cleaning products safely",
+      "Restock cleaning supplies",
+    ],
+    image: "/images/jobs/cleaner.webp",
+    alt: "Cleaner holding a bucket of cleaning supplies",
   },
   {
     slug: "agriculture-worker",
     title: "Agriculture Worker",
+    sector: "Agriculture",
     description: "Agricultural and farm-related employment opportunities.",
-    icon: "agri",
-    alt: "Farm worker in an agricultural field",
+    duties: [
+      "Plant, weed and harvest crops",
+      "Sort and pack produce",
+      "Help with irrigation and look after hand tools",
+      "Work outdoors, often seasonally",
+    ],
+    image: "/images/jobs/agriculture-worker.webp",
+    alt: "Farm worker in a field of crops",
   },
   {
     slug: "receptionist",
     title: "Receptionist",
+    sector: "Hospitality service",
     description: "Front desk, guest reception and customer assistance opportunities.",
-    icon: "reception",
+    duties: [
+      "Greet guests and visitors at the front desk",
+      "Handle check-in, check-out and bookings",
+      "Answer phone calls and emails",
+      "Communicate clearly with guests, usually in English",
+    ],
+    image: "/images/jobs/receptionist.webp",
     alt: "Receptionist at a hotel front desk",
   },
   {
     slug: "domestic-worker",
     title: "Domestic Worker",
+    sector: "Domestic",
     description: "Household assistance and domestic service employment opportunities.",
-    icon: "domestic",
-    alt: "Domestic worker assisting in a home",
+    duties: [
+      "Clean the home, do laundry and ironing",
+      "Prepare simple meals",
+      "Help with everyday household tasks",
+      "Keep the household tidy and organised",
+    ],
+    image: "/images/jobs/domestic-worker.webp",
+    alt: "Domestic worker cleaning a bathroom",
   },
 ];
-
-export const jobTitles = jobs.map((j) => j.title);
 
 export const employerCategories = [
   "Professional kitchen staff",
@@ -78,15 +134,4 @@ export const employerCategories = [
   "Cleaning staff",
   "Agriculture workers",
   "Domestic workers",
-];
-
-export const employerFormCategories = [...jobTitles, "Other"];
-
-export const gallerySlots = [
-  { slug: "restaurant", label: "Restaurant and hospitality", alt: "Restaurant dining room set for service" },
-  { slug: "chefs", label: "Professional kitchens", alt: "Chefs working together in a professional kitchen" },
-  { slug: "housekeeping", label: "Hotel housekeeping", alt: "Hotel room prepared by housekeeping staff" },
-  { slug: "service", label: "Restaurant service", alt: "Waiting staff serving at a restaurant table" },
-  { slug: "farm", label: "Agriculture and farm work", alt: "Workers harvesting crops on a farm" },
-  { slug: "workforce", label: "Our workforce", alt: "Team of professional workers" },
 ];
