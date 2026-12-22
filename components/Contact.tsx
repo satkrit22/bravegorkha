@@ -53,28 +53,31 @@ export function Contact() {
             </address>
           </Reveal>
 
-          <Reveal delay={0.1}>
-            <div className="overflow-hidden rounded-2xl border border-bark/10 shadow-lift">
-              <iframe
-                title="Map showing Samakhusi, Kathmandu"
-                src={`https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed`}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="h-80 w-full border-0 sm:h-[30rem]"
-                allowFullScreen
-              />
-            </div>
-            <p className="mt-3 text-sm text-ink/60">
-              <a
-                className="font-semibold text-forest underline"
-                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open in Google Maps
-              </a>
-            </p>
-          </Reveal>
+          
+<Reveal delay={0.1}>
+  <div className="overflow-hidden rounded-2xl border border-bark/10 shadow-lift">
+    <iframe
+      title="Brave Gorkha Manpower Services Pvt. Ltd. - Location Map"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3531.487676161444!2d85.3159908!3d27.7331004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19001fc1c297%3A0x1ce2f760a42a72d8!2sBrave%20Gorkha%20Manpower%20Services%20Pvt.%20Ltd.!5e0!3m2!1sen!2snp!4v1797911990301!5m2!1sen!2snp"
+      loading="lazy"
+      referrerPolicy="strict-origin-when-cross-origin"
+      className="h-80 w-full border-0 sm:h-[30rem]"
+      allowFullScreen
+    />
+  </div>
+
+  <p className="mt-3 text-sm text-ink/60">
+    <a
+      className="font-semibold text-forest underline"
+      href="https://www.google.com/maps/search/?api=1&query=Brave+Gorkha+Manpower+Services+Pvt.+Ltd."
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Open in Google Maps
+    </a>
+  </p>
+</Reveal>
+
         </div>
       </div>
     </section>
