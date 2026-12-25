@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { Quote } from "lucide-react";
 import { leaders, members, office } from "@/lib/team";
 import { Reveal } from "./Reveal";
+import { ZoomImage } from "./ZoomImage";
 
 export function Team() {
   return (
@@ -23,13 +23,13 @@ export function Team() {
                     }`}
                   >
                     <figure className="relative aspect-[3/4] w-full shrink-0 bg-bark/10 lg:aspect-auto lg:min-h-[30rem] lg:w-[22rem]">
-                      <Image
+                      <ZoomImage
                         src={l.photo}
                         alt={`${l.name ? `${l.name}, ` : ""}${l.role} of Brave Gorkha Manpower Services`}
-                        fill
+                        caption={`${l.name ? `${l.name}, ` : ""}${l.role}`}
                         sizes="(min-width:1024px) 22rem, 100vw"
-                        className="object-cover object-center"
                         priority={i === 0}
+                        className="object-cover object-center"
                       />
                     </figure>
                     <div className="flex min-w-0 flex-1 flex-col justify-center p-7 sm:p-12">
@@ -70,12 +70,11 @@ export function Team() {
                 <Reveal delay={(i % 4) * 0.07} className="h-full">
                   <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-bark/10 bg-white shadow-lift">
                     <div className="relative aspect-[3/4] bg-sand">
-                      <Image
+                      <ZoomImage
                         src={m.photo}
                         alt={`${m.name ? `${m.name}, ` : ""}${m.role} at Brave Gorkha`}
-                        fill
+                        caption={m.name ? `${m.name}, ${m.role}` : m.role}
                         sizes="(min-width:1280px) 22vw, (min-width:640px) 45vw, 92vw"
-                        className="object-cover"
                       />
                     </div>
                     <div className="flex-1 border-t-4 border-leaf p-5">
@@ -91,12 +90,11 @@ export function Team() {
               <Reveal delay={0.21} className="h-full">
                 <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-bark/10 bg-white shadow-lift">
                   <div className="relative aspect-[3/4] bg-sand">
-                    <Image
+                    <ZoomImage
                       src={office.photo}
                       alt={office.alt}
-                      fill
+                      caption={office.title}
                       sizes="(min-width:1280px) 22vw, (min-width:640px) 45vw, 92vw"
-                      className="object-cover"
                     />
                   </div>
                   <div className="flex-1 border-t-4 border-leaf p-5">

@@ -62,6 +62,21 @@ export function About() {
               </p>
             </article>
           </Reveal>
+          <Reveal delay={0.26}>
+            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-bark/10 bg-bark/10">
+              {[
+                ["Based in", "Kathmandu, Nepal"],
+                ["Recruits for", "Cyprus only"],
+                ["Sectors", "Hospitality, cleaning, agriculture, domestic"],
+                ["Contact", "Phone, WhatsApp and email"],
+              ].map(([k, v]) => (
+                <div key={k} className="bg-white p-5">
+                  <dt className="text-xs font-semibold text-ink/55">{k}</dt>
+                  <dd className="mt-1 text-sm font-bold leading-snug text-bark">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
         </div>
       </div>
     </section>

@@ -3,7 +3,7 @@ import { SectionHeading } from "./SectionHeading";
 
 const steps = [
   { title: "Explore Opportunities", text: "Explore available occupational categories and recruitment opportunities." },
-  { title: "Submit Your Application", text: "Complete the online enquiry form with your personal and professional details." },
+  { title: "Submit Your Application", text: "Send your personal and professional details to our team by WhatsApp, phone or email." },
   { title: "Candidate Review", text: "Candidate information and suitability are reviewed for relevant opportunities." },
   { title: "Interview & Selection", text: "Shortlisted candidates may proceed through employer interviews and selection." },
   {

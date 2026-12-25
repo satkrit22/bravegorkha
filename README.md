@@ -12,7 +12,15 @@ Nothing needs to be configured for the site to work.
 npm install
 npm run dev        # http://localhost:3000
 npm run build      # production build
+npm run lint       # ESLint
+npm run typecheck  # TypeScript
 ```
+
+## What is on the page
+Top bar, sticky navbar with scroll progress, hero with a contact strip, About, Jobs (filter by sector, each job has
+WhatsApp and email buttons), Why Choose Us with leadership messages and team (photos open full size), Recruitment
+Process, Employers, Job seekers, FAQ (with search-engine FAQ markup), Contact (copy buttons, map, directions),
+footer, a Call / WhatsApp bar on phones, back-to-top, and a branded 404 page.
 
 ## Edit the content
 
@@ -20,7 +28,8 @@ npm run build      # production build
 | --- | --- |
 | Phone numbers, email, address, WhatsApp number, social links | `lib/site.ts` |
 | Jobs (title, sector, description, duties, photo) | `lib/jobs.ts` |
-| Team members (Why Choose Us section) | `lib/team.ts` |
+| Leadership messages and team members (Why Choose Us section) | `lib/team.ts` |
+| Frequently asked questions | `lib/faq.ts` |
 | Privacy Policy and Terms (templates: have a lawyer review them) | `app/privacy/page.tsx`, `app/terms/page.tsx` |
 
 ### Adding the team

@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { messages, navLinks, site, whatsappLink } from "@/lib/site";
@@ -11,6 +11,8 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("#home");
   const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.3 });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -47,10 +49,13 @@ export function Navbar() {
   return (
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-white/90 shadow-lift backdrop-blur-xl" : "bg-white"
+        scrolled ? "bg-white/95 shadow-lift backdrop-blur-xl" : "bg-white"
       }`}
     >
-      <nav aria-label="Main" className="container-x relative z-50 flex h-[4.5rem] items-center justify-between gap-6 bg-inherit">
+      <nav
+        aria-label="Main"
+        className={`container-x relative z-50 flex h-[4.5rem] items-center justify-between gap-6 ${open ? "bg-white" : ""}`}
+      >
         <a href="#home" aria-label={`${site.shortName} home`} className="shrink-0">
           <Logo compact />
         </a>
@@ -94,6 +99,7 @@ export function Navbar() {
           </button>
         </div>
       </nav>
+      <motion.div aria-hidden style={{ scaleX: reduce ? scrollYProgress : progress }} className="h-[3px] origin-left bg-leaf" />
 
       <AnimatePresence>
         {open && (
